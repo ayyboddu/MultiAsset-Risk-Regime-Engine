@@ -30,8 +30,8 @@ To eliminate non-synchronous global trading-clock bias while spanning core macro
 
 ## 3. Quantitative Methodology
 
-1. **Log-Return & Fat-Tail Diagnostics:** Computes time-additive daily log returns \(r_t = \ln(P_t / P_{t-1})\) and quantifies non-normality via skewness and excess kurtosis, confirming heavy tail behavior across macro asset classes.
-2. **Macro Factor Decomposition (PCA):** Standardizes asset returns to unit variance and applies Principal Component Analysis to extract orthogonal latent macro drivers (Global Risk-On/Off, Sovereign Duration/Rates, and Commodity/FX shocks).
+1. **Log-Return & Fat-Tail Diagnostics:** Computes time-additive daily log returns \(r_t = \ln(P_t / P_{t-1})\) and quantifies non-normality via skewness and excess kurtosis, confirming heavy tail behavior across  asset classes.
+2. ** Factor Decomposition (PCA):** Standardizes asset returns to unit variance and applies Principal Component Analysis to extract orthogonal latent  drivers (Global Risk-On/Off, Sovereign Duration/Rates, and Commodity/FX shocks).
 3. **Covariance Denoising (Ledoit-Wolf Shrinkage):** Applies analytical Ledoit-Wolf shrinkage to the sample covariance matrix to strip out finite-sample estimation noise before portfolio risk aggregation.
 4. **Volatility Clustering & Regime Detection (`GARCH(1,1)`):** Fits a Student-t GARCH(1,1) process to a risk-balanced multi-asset portfolio (40% Global Equities, 35% Sovereign Bonds, 15% Commodities/Gold, 10% G10 FX) to capture asymmetric fat tails and classify high-volatility crisis regimes above the 85th percentile.
 5. **Walk-Forward 99% VaR & Expected Shortfall (ES) Backtesting:** Generates one-step-ahead 99% Value-at-Risk and analytical Student-t Expected Shortfall forecasts over a 2,496-day out-of-sample window, benchmarking breach frequency against a 500-day rolling static normal model.
@@ -41,8 +41,8 @@ To eliminate non-synchronous global trading-clock bias while spanning core macro
 ## 4. Repository Structure
 
 ```text
-Macro-Risk-Regime-Engine/
-├── macro_risk_regime_engine.ipynb   # End-to-end Python implementation, diagnostics & visualizations
+MultiAsset-Risk-Regime-Engine/
+├── MultiAsset_Risk_Regime_Engine.ipynb   # End-to-end Python implementation, diagnostics & visualizations
 └── README.md                        # Project overview, methodology & empirical backtest summary
 ```
 
@@ -51,7 +51,7 @@ Macro-Risk-Regime-Engine/
 ## 5. Quickstart & Tech Stack
 
 * **Core Libraries:** `Python 3`, `pandas`, `numpy`, `yfinance`, `arch`, `scikit-learn`, `scipy`, `matplotlib`, `seaborn`
-* **Run Interactively:** Open `macro_risk_regime_engine.ipynb` directly via the **Open in Colab** badge at the top of the notebook, or run locally:
+* **Run Interactively:** Open `MultiAsset_Risk_Regime_Engine.ipynb` directly via the **Open in Colab** badge at the top of the notebook, or run locally:
   ```bash
   pip install yfinance arch scikit-learn scipy pandas numpy matplotlib seaborn
   ```
